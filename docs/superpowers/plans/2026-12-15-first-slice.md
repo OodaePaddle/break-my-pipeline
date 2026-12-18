@@ -78,14 +78,14 @@ Schema: `pages(page_key pk, wiki, title, editor, comment, version bigint, update
 - `func Read(ctx context.Context, url, lastEventID string, handle func(id string, data []byte) error) error`
 - `ingester` flags: `-generate N` (save N generated events and exit); default is live. Env `DATABASE_URL`.
 
-- [ ] Write failing tests against an `httptest` server:
+- [x] Write failing tests against an `httptest` server:
   - `TestReadEvents`: two events arrive with their ids and data.
   - `TestReadSendsLastEventID`: the request carries `Last-Event-ID` and `User-Agent`.
   - `TestReadLongLine`: a 200 KB data line arrives intact.
-- [ ] Run `go test ./internal/stream/`; see it fail.
-- [ ] Implement with `bufio.Reader`. `main` reconnects with backoff (1s doubling to 30s) from `LastEventID`, and skips `ErrSkip`.
-- [ ] Tests pass. Run the ingester for 30 seconds; `SELECT count(*) FROM outbox` is above 0.
-- [ ] Commit `feat: ingest live edits`.
+- [x] Run `go test ./internal/stream/`; see it fail.
+- [x] Implement with `bufio.Reader`. `main` reconnects with backoff (1s doubling to 30s) from `LastEventID`, and skips `ErrSkip`.
+- [x] Tests pass. Run the ingester for 30 seconds; `SELECT count(*) FROM outbox` is above 0.
+- [x] Commit `feat: ingest live edits`.
 
 ### Task 4: Debezium and Kafka
 **Files:** Modify `docker-compose.yml`; create `deploy/debezium.json`
