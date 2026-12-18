@@ -112,6 +112,9 @@ func main() {
 			log.Fatalf("process: %v", err) // exit WITHOUT committing; the batch will be redelivered
 		}
 		if !commitFirst {
+			// Second pause: written but not yet committed. A kill here must
+			// cause redelivery (not loss), which the kill test then observes.
+			time.Sleep(delay)
 			if err := cl.CommitRecords(ctx, recs...); err != nil {
 				log.Fatalf("commit: %v", err)
 			}

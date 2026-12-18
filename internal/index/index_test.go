@@ -12,7 +12,7 @@ import (
 	"break-my-pipeline/internal/search"
 )
 
-func init() { backoffStart, backoffMax = time.Millisecond, 5 * time.Millisecond }
+func init() { backoffStart, backoffMax = time.Millisecond, 5*time.Millisecond }
 
 type fakeSink struct {
 	written    []string // event ids

@@ -155,12 +155,12 @@ Schema: `pages(page_key pk, wiki, title, editor, comment, version bigint, update
 - `func (r Report) Passed() bool`: no missing, extra or stale
 - `killtest` flag `-sabotage`
 
-- [ ] Write failing tests: `TestClean` passes; `TestMissing`, `TestExtra`, `TestStalePage` each fail and name the item; `TestRedelivered` counts `_version > 1` and still passes.
-- [ ] Run `go test ./internal/verify/`; see it fail; implement; tests pass.
-- [ ] Implement `killtest`: `docker compose down -v`; start everything except `ingester` and `indexer`; run `ingester -generate 10000`; start `indexer` with `INDEX_DELAY=100ms`; when `changes` holds 1000 to 9000 documents, `docker compose kill indexer`; restart it; wait for group lag 0 (timeout 5 minutes); compare. Exit 1 on failure. Report the run as invalid if the kill missed that window. Print missing, extra, stale, redelivered and seconds from restart to lag 0.
-- [ ] Run `go run ./cmd/killtest`. Expected: PASS, 0 missing, 0 extra.
-- [ ] Run `go run ./cmd/killtest -sabotage` (sets `COMMIT_BEFORE_WRITE=1`). Expected: FAIL with missing events. If redelivered is 0 or nothing is missing, lengthen `INDEX_DELAY` and repeat; record the real numbers.
-- [ ] Commit `test: prove no loss when the indexer is killed`.
+- [x] Write failing tests: `TestClean` passes; `TestMissing`, `TestExtra`, `TestStalePage` each fail and name the item; `TestRedelivered` counts `_version > 1` and still passes.
+- [x] Run `go test ./internal/verify/`; see it fail; implement; tests pass.
+- [x] Implement `killtest`: `docker compose down -v`; start everything except `ingester` and `indexer`; run `ingester -generate 10000`; start `indexer` with `INDEX_DELAY=100ms`; when `changes` holds 1000 to 9000 documents, `docker compose kill indexer`; restart it; wait for group lag 0 (timeout 5 minutes); compare. Exit 1 on failure. Report the run as invalid if the kill missed that window. Print missing, extra, stale, redelivered and seconds from restart to lag 0.
+- [x] Run `go run ./cmd/killtest`. Expected: PASS, 0 missing, 0 extra.
+- [x] Run `go run ./cmd/killtest -sabotage` (sets `COMMIT_BEFORE_WRITE=1`). Expected: FAIL with missing events. If redelivered is 0 or nothing is missing, lengthen `INDEX_DELAY` and repeat; record the real numbers.
+- [x] Commit `test: prove no loss when the indexer is killed`.
 
 ### Task 8: Dead-letter replay
 **Files:** Modify `cmd/indexer/main.go`; create `cmd/replay/main.go`, `cmd/replay/replay_test.go`
