@@ -177,6 +177,6 @@ Schema: `pages(page_key pk, wiki, title, editor, comment, version bigint, update
 ### Task 9: README
 **Files:** Create `README.md`
 
-- [ ] Write: one-paragraph summary, diagram, how to run, kill-test results copied from real runs (including the sabotage run), limits (single broker, feed gaps not covered), Wikimedia attribution.
-- [ ] Follow it from a fresh `docker compose down -v`; every command works.
-- [ ] Commit `docs: README with measured results`.
+- [x] Write: one-paragraph summary, diagram, how to run, kill-test results copied from real runs (including the sabotage run), limits (single broker, feed gaps not covered), Wikimedia attribution.
+- [x] Follow it from a fresh `docker compose down -v`; every command works.
+- [x] Commit `docs: README with measured results`.
