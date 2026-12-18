@@ -60,14 +60,14 @@
 
 Schema: `pages(page_key pk, wiki, title, editor, comment, version bigint, updated_at)`; `outbox(id bigint pk, event_id text unique, aggregatetype text default 'page', aggregateid text, type text default 'edit', payload jsonb)` with sequence `outbox_id_seq`; `stream_position(id int pk, last_event_id text)`.
 
-- [ ] Add a `postgres` service with `wal_level=logical`, port 5432, schema mounted as an init script.
-- [ ] Write failing integration tests:
+- [x] Add a `postgres` service with `wal_level=logical`, port 5432, schema mounted as an init script.
+- [x] Write failing integration tests:
   - `TestSaveWritesBoth`: one `Save` gives one outbox row and one page row with the same version; the payload's `version` equals `outbox.id`.
   - `TestSaveDuplicate`: the same `EventID` twice returns `inserted == false` and adds nothing.
   - `TestPositionSaved`: `LastEventID` returns the value passed to `Save`.
-- [ ] Run `docker compose up -d postgres`, then `go test -tags integration ./internal/store/`; see it fail.
-- [ ] Implement `Save` as one transaction: take `nextval`, set `Version`, insert outbox `ON CONFLICT (event_id) DO NOTHING`, upsert `pages` only if inserted, save the position.
-- [ ] Tests pass; commit `feat: transactional outbox store`.
+- [x] Run `docker compose up -d postgres`, then `go test -tags integration ./internal/store/`; see it fail.
+- [x] Implement `Save` as one transaction: take `nextval`, set `Version`, insert outbox `ON CONFLICT (event_id) DO NOTHING`, upsert `pages` only if inserted, save the position.
+- [x] Tests pass; commit `feat: transactional outbox store`.
 
 ### Task 3: Ingester
 **Files:** Create `cmd/ingester/main.go`, `internal/stream/sse.go`, `internal/stream/sse_test.go`
