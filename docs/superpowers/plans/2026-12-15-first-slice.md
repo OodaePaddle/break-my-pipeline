@@ -92,11 +92,11 @@ Schema: `pages(page_key pk, wiki, title, editor, comment, version bigint, update
 
 **Produces:** messages on `page-changes`, key = page key, value = `event.Change` JSON.
 
-- [ ] Add `kafka` (host port 9092), a one-shot service creating both topics, `connect` (port 8083), and a one-shot service that registers the connector with `PUT /connectors/outbox/config`, so re-running is safe.
-- [ ] Configure: `plugin.name=pgoutput`, `table.include.list=public.outbox`, the outbox `EventRouter` transform with key `aggregateid`, route to `page-changes`, expanded JSON payload, schemas off.
-- [ ] Verify: `docker compose up -d`, run `ingester -generate 5`, consume the topic with the Kafka console consumer printing keys. Expected: 5 messages, plain JSON matching `event.Change`, page keys as keys.
-- [ ] Run `docker compose up -d` again; the connector status is still `RUNNING`.
-- [ ] Commit `feat: publish outbox to Kafka`.
+- [x] Add `kafka` (host port 9092), a one-shot service creating both topics, `connect` (port 8083), and a one-shot service that registers the connector with `PUT /connectors/outbox/config`, so re-running is safe.
+- [x] Configure: `plugin.name=pgoutput`, `table.include.list=public.outbox`, the outbox `EventRouter` transform with key `aggregateid`, route to `page-changes`, expanded JSON payload, schemas off.
+- [x] Verify: `docker compose up -d`, run `ingester -generate 5`, consume the topic with the Kafka console consumer printing keys. Expected: 5 messages, plain JSON matching `event.Change`, page keys as keys.
+- [x] Run `docker compose up -d` again; the connector status is still `RUNNING`.
+- [x] Commit `feat: publish outbox to Kafka`.
 
 ### Task 5: OpenSearch sink
 **Files:** Modify `docker-compose.yml`; create `internal/search/search.go`, `internal/search/search_test.go`
