@@ -7,6 +7,7 @@ import (
 	"errors"
 	"net/http"
 	"os"
+	"strings"
 	"testing"
 	"time"
 
@@ -96,6 +97,25 @@ func TestMappingRejection(t *testing.T) {
 	}
 	v, _ := c.ChangeVersions(ctx)
 	if _, ok := v["good"]; !ok || len(v) != 1 {
+		t.Fatalf("changes = %v, want only 'good'", v)
+	}
+}
+
+// Real OpenSearch rejects the whole _bulk request when one _id is over 512
+// bytes. That one record must be permanent and its neighbour still written.
+func TestOverlongIDIsolated(t *testing.T) {
+	ctx := context.Background()
+	c := newTestClient(t)
+	bad := change(strings.Repeat("x", 600), "w:D", 301)
+	good := change("good", "w:E", 302)
+	errs, err := c.Write(ctx, []event.Change{bad, good})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !errors.Is(errs[0], ErrPermanent) || errs[1] != nil {
+		t.Fatalf("errs = %v, want [ErrPermanent, nil]", errs)
+	}
+	if v, _ := c.ChangeVersions(ctx); len(v) != 1 || v["good"] != 1 {
 		t.Fatalf("changes = %v, want only 'good'", v)
 	}
 }

@@ -110,6 +110,25 @@ func (c *Client) Write(ctx context.Context, changes []event.Change) (itemErrs []
 	if err != nil {
 		return nil, err
 	}
+	if status == http.StatusBadRequest {
+		// OpenSearch rejected the WHOLE request, which happens when one record
+		// is invalid in a way it checks up front (e.g. an _id over 512 bytes).
+		// Retrying cannot help. A single record is therefore permanent; a
+		// bigger batch is split so the bad record is found and the good ones
+		// still get written. (Rare, so the extra requests do not matter.)
+		if len(changes) == 1 {
+			itemErrs[0] = fmt.Errorf("%w: bulk rejected: status %d: %.200s", ErrPermanent, status, body)
+			return itemErrs, nil
+		}
+		for i := range changes {
+			one, err := c.Write(ctx, changes[i:i+1])
+			if err != nil {
+				return nil, err
+			}
+			itemErrs[i] = one[0]
+		}
+		return itemErrs, nil
+	}
 	if status != http.StatusOK {
 		return nil, fmt.Errorf("bulk: status %d: %.200s", status, body)
 	}
