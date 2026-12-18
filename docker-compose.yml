@@ -103,3 +103,30 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+
+  indexer:
+    build:
+      context: .
+      args:
+        CMD: indexer
+    depends_on:
+      topics:
+        condition: service_completed_successfully
+      opensearch:
+        condition: service_healthy
+    environment:
+      KAFKA_BROKERS: kafka:29092
+      OPENSEARCH_URL: http://opensearch:9200
+      INDEX_DELAY: ${INDEX_DELAY:-0}
+      COMMIT_BEFORE_WRITE: ${COMMIT_BEFORE_WRITE:-0}
+
+  ingester:
+    build:
+      context: .
+      args:
+        CMD: ingester
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/bmp

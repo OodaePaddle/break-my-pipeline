@@ -132,17 +132,17 @@ Schema: `pages(page_key pk, wiki, title, editor, comment, version bigint, update
 - `func Process(ctx context.Context, sink Sink, dlq DeadLetter, batch []Record) error`: nil only when every record is written or dead-lettered
 - Env: `INDEX_DELAY` (pause before each write), `COMMIT_BEFORE_WRITE=1` (deliberately wrong order, for the sanity check)
 
-- [ ] Write failing tests with fakes:
+- [x] Write failing tests with fakes:
   - `TestAllWritten`: returns nil, DLQ empty.
   - `TestBadJSONDeadLettered`: the bad record goes to the DLQ, the others are written.
   - `TestPermanentDeadLettered`: an `ErrPermanent` item goes to the DLQ with its reason.
   - `TestTransientRetried`: two failures then success; written once the sink recovers, DLQ empty.
   - `TestCancelledWhileDown`: sink always failing and context cancelled returns an error.
   - `TestDLQFailure`: a `Send` error makes `Process` return an error.
-- [ ] Run `go test ./internal/index/`; see it fail.
-- [ ] Implement `Process` (backoff 1s doubling to 30s). In `main`: franz-go with `DisableAutoCommit`, batches of 100, commit after `Process` returns nil, exit on error, session timeout 10s.
-- [ ] Add the `indexer` and `ingester` compose services. `docker compose up -d --build`; within a minute `curl localhost:9200/pages/_count` is above 0.
-- [ ] Commit `feat: index changes from Kafka`.
+- [x] Run `go test ./internal/index/`; see it fail.
+- [x] Implement `Process` (backoff 1s doubling to 30s). In `main`: franz-go with `DisableAutoCommit`, batches of 100, commit after `Process` returns nil, exit on error, session timeout 10s.
+- [x] Add the `indexer` and `ingester` compose services. `docker compose up -d --build`; within a minute `curl localhost:9200/pages/_count` is above 0.
+- [x] Commit `feat: index changes from Kafka`.
 
 ### Task 7: The kill test
 **Files:** Create `internal/verify/verify.go`, `internal/verify/verify_test.go`, `cmd/killtest/main.go`
