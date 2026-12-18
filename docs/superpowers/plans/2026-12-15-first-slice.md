@@ -111,14 +111,14 @@ Schema: `pages(page_key pk, wiki, title, editor, comment, version bigint, update
 - `func (c *Client) ChangeVersions(ctx context.Context) (map[string]int, error)`: id to `_version`
 - `func (c *Client) PageVersions(ctx context.Context) (map[string]int64, error)`: page key to `version`
 
-- [ ] Add `opensearch` (single node, security off, port 9200).
-- [ ] Write failing integration tests:
+- [x] Add `opensearch` (single node, security off, port 9200).
+- [x] Write failing integration tests:
   - `TestWriteTwice`: same change twice, no errors, one `changes` document with `_version` 2.
   - `TestOlderDoesNotOverwrite`: version 103 then 102 for one page; `pages` holds 103 and the second call reports no error.
   - `TestMappingRejection`: a change the mapping rejects (a year beyond the date field's range) wraps `ErrPermanent`, and the good item beside it succeeds.
-- [ ] Run `go test -tags integration ./internal/search/`; see it fail.
-- [ ] Implement with `_bulk`; `pages` uses `version_type=external`; 409 on `pages` is success; 429 and 5xx are transient; other 4xx items are permanent. Both reads use scroll.
-- [ ] Tests pass; commit `feat: idempotent OpenSearch writes`.
+- [x] Run `go test -tags integration ./internal/search/`; see it fail.
+- [x] Implement with `_bulk`; `pages` uses `version_type=external`; 409 on `pages` is success; 429 and 5xx are transient; other 4xx items are permanent. Both reads use scroll.
+- [x] Tests pass; commit `feat: idempotent OpenSearch writes`.
 
 ### Task 6: Indexer
 **Files:** Create `internal/index/index.go`, `internal/index/index_test.go`, `cmd/indexer/main.go`, `Dockerfile`; modify `docker-compose.yml`

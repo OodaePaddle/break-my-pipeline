@@ -88,3 +88,18 @@ services:
     volumes:
       - ./deploy/debezium.json:/debezium.json:ro
     entrypoint: ["curl", "-sf", "-X", "PUT", "-H", "Content-Type: application/json", "--data", "@/debezium.json", "http://connect:8083/connectors/outbox/config"]
+
+  opensearch:
+    image: opensearchproject/opensearch:2.17.0
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
