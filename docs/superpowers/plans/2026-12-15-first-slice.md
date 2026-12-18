@@ -169,10 +169,10 @@ Schema: `pages(page_key pk, wiki, title, editor, comment, version bigint, update
 
 **Produces:** DLQ messages keep the original key and value, with header `reason`. `replay` republishes them to `page-changes` and commits under group `replay`.
 
-- [ ] Write failing integration test `TestReplay`: publish a record to the DLQ, run replay, it appears on `page-changes` with the same key and value; a second run moves nothing.
-- [ ] Run `go test -tags integration ./cmd/replay/`; see it fail; implement, stopping at the end offsets read at startup so a re-failing message cannot loop.
-- [ ] Tests pass. Publish invalid JSON to `page-changes`; it lands in the DLQ and indexing continues.
-- [ ] Commit `feat: replay dead-lettered messages`.
+- [x] Write failing integration test `TestReplay`: publish a record to the DLQ, run replay, it appears on `page-changes` with the same key and value; a second run moves nothing.
+- [x] Run `go test -tags integration ./cmd/replay/`; see it fail; implement, stopping at the end offsets read at startup so a re-failing message cannot loop.
+- [x] Tests pass. Publish invalid JSON to `page-changes`; it lands in the DLQ and indexing continues.
+- [x] Commit `feat: replay dead-lettered messages`.
 
 ### Task 9: README
 **Files:** Create `README.md`
